@@ -66,7 +66,10 @@ export interface AnnealRound {
  * annealed: in bench/results/fractionation-periods.tsv the true Bifid period
  * is among the first three in 253 of 260 texts of 150 letters and in all of
  * 200 or more, and the true Trifid period among the first six in 228 of 260
- * texts of 150 letters, 250 of 200, 256 of 300 and all of 400.
+ * texts of 150 letters, 250 of 200, 256 of 300 and all of 400. Of the Trifid
+ * texts where it ranks fifth or sixth the search solves 9 of 17 at 150
+ * letters, 15 of 19 at 200 and both at 300
+ * (bench/results/trifid-period-rank.tsv).
  */
 export const RUN_SETTINGS: Record<
   FractionationCipher,
