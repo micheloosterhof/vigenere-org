@@ -331,7 +331,7 @@ export const MIN_LETTERS = 100;
 
 // The length from which the search solves at least nine texts in ten, with
 // the period unknown. Bifid: 12 of 12 in bench/results/fractionation-short.tsv.
-// Trifid: 5 of 6 in bench/results/annealing-solvers.tsv; by the single-run
+// Trifid: 6 of 6 in bench/results/annealing-solvers.tsv; by the single-run
 // rates in fractionation-jobs.tsv the rounds solve 97 texts in 100 at the true
 // period, which is among the periods tried for 256 texts of 260
 // (fractionation-periods.tsv).
@@ -520,9 +520,11 @@ export function decryptWithGrid(
  * 12 texts at 100 letters, 11 of 12 at 125 and 12 of 12 at 150
  * (bench/results/fractionation-short.tsv), and on all 12 at 200 and 300
  * (bench/results/annealing-solvers.tsv). Trifid is solved on none of 12 at
- * 100 letters, 2 of 12 at 125, 4 of 12 at 150, 4 of 6 at 200 and 5 of 6 at
+ * 100 letters, 1 of 12 at 125, 5 of 12 at 150, 5 of 6 at 200 and 6 of 6 at
  * 300, which is the figure stated. No unsolved text and no text of random
- * letters came out reading as English.
+ * letters came out reading as English there. Of the 38 Trifid texts in
+ * bench/results/trifid-period-rank.tsv, one of 150 letters came out reading
+ * as English with 85% of its symbols right.
  */
 export const FRACTIONATION_REQUIREMENTS: SolverRequirements = {
   id: "fractionation",
