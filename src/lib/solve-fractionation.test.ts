@@ -61,6 +61,23 @@ describe("rankPeriods", () => {
     }
   });
 
+  it("keeps a true Trifid period that ranks fifth or sixth", () => {
+    // On 200 to 250 letters the true period is often not among the first
+    // four: here it ranks fifth and sixth.
+    for (const [key, letters, period] of [
+      ["KEYWORD", 200, 11],
+      ["ORCHID", 250, 9],
+    ] as const) {
+      const ciphertext = trifid(
+        LETTERS.slice(0, letters),
+        key,
+        period,
+        "encrypt",
+      );
+      expect(rankPeriods("trifid", ciphertext), key).toContain(period);
+    }
+  });
+
   it("rejects text that is too short", () => {
     expect(() => rankPeriods("bifid", LETTERS.slice(0, 80))).toThrow(
       /at least 100 letters/,

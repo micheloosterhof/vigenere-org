@@ -65,8 +65,8 @@ export interface AnnealRound {
  * nothing. The finalists are the best-ranked periods, which are the ones
  * annealed: in bench/results/fractionation-periods.tsv the true Bifid period
  * is among the first three in 253 of 260 texts of 150 letters and in all of
- * 200 or more, and the true Trifid period among the first four in 211 of 260
- * texts of 150 letters, 231 of 200, 254 of 300 and all of 400.
+ * 200 or more, and the true Trifid period among the first six in 228 of 260
+ * texts of 150 letters, 250 of 200, 256 of 300 and all of 400.
  */
 export const RUN_SETTINGS: Record<
   FractionationCipher,
@@ -86,7 +86,7 @@ export const RUN_SETTINGS: Record<
       { iterations: 900000, restarts: 8 },
       { iterations: 3000000, restarts: 4 },
     ],
-    finalists: 4,
+    finalists: 6,
   },
 };
 
@@ -330,7 +330,7 @@ export const MIN_LETTERS = 100;
 // the period unknown. Bifid: 12 of 12 in bench/results/fractionation-short.tsv.
 // Trifid: 5 of 6 in bench/results/annealing-solvers.tsv; by the single-run
 // rates in fractionation-jobs.tsv the rounds solve 97 texts in 100 at the true
-// period, which is among the periods tried for 254 texts of 260
+// period, which is among the periods tried for 256 texts of 260
 // (fractionation-periods.tsv).
 const RELIABLE_LETTERS: Record<FractionationCipher, number> = {
   bifid: 150,
