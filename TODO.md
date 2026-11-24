@@ -43,11 +43,6 @@
   page or a slower last round could cover them. A long Quagmire IV text is
   solved by the statistical attack before the search runs, so its keywords
   are not named.
-- Trifid: the true period is among the four periods the breaker tries in
-  254 of 260 texts of 300 letters and 231 of 260 of 200
-  (`bench/results/fractionation-periods.tsv`). Six finalists would make
-  that 256 and 250, at half as much time again on a text that cannot be
-  solved.
 - Kryptos K1 on the Quagmire page takes 3.0 to 3.6 seconds from click to
   answer (10 cores, 8 workers). Most of it is the word scan of the
   joint-shift attack: 2.1 to 2.6 seconds on the workers, for 8,733
