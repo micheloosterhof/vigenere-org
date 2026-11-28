@@ -43,6 +43,17 @@
   page or a slower last round could cover them. A long Quagmire IV text is
   solved by the statistical attack before the search runs, so its keywords
   are not named.
+- The Bifid and Trifid searches take longer the longer the text is: every
+  annealing step scores the whole text. With nothing to find, the Bifid
+  search on the home page took 9 seconds at 300 letters, 30 at 1,000 and 83
+  at 3,000 (10 cores, 8 workers), and the Trifid search 54 seconds at 300
+  symbols. Scoring only the first few hundred letters, in whole blocks of
+  the period, would bound that. From 300 letters every Bifid text in
+  `bench/results/fractionation-jobs.tsv` is solved by at least 12 of its 16
+  short runs; for Trifid that benchmark stops at 400 letters, where more
+  letters still help. Not decided.
+- The home page shows no progress during the Quagmire searches: about 40
+  seconds on 300 to 3,000 letters of random text.
 - Kryptos K1 on the Quagmire page takes 3.0 to 3.6 seconds from click to
   answer (10 cores, 8 workers). Most of it is the word scan of the
   joint-shift attack: 2.1 to 2.6 seconds on the workers, for 8,733
