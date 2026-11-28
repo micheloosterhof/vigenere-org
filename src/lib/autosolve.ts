@@ -163,8 +163,11 @@ interface Options {
   /** Keyword list enabling the Quagmire dictionary attack. */
   words?: string[];
   onProgress?: (progress: PolyalphabeticProgress) => void;
-  /** Called with the cipher each slow search is for, as the search starts. */
-  onStage?: (cipher: string) => void;
+  /**
+   * Called with the cipher each slow search is for, as the search starts, and
+   * again with the fraction of it done when the search reports how far it is.
+   */
+  onStage?: (cipher: string, fraction?: number) => void;
   /** Runs the polyalphabetic fallback; defaults to the sequential solver on this thread. */
   solvePolyalphabetic?: PolyalphabeticSolver;
   /** Runs the Quagmire keyword dictionary attack; defaults to the sequential solver on this thread. */
@@ -481,7 +484,9 @@ export async function autosolve(
       (async (t, tb) =>
         breakPlayfair(t, tb, { rng: options.rng ?? Math.random }));
     options.onStage?.("Playfair");
-    const solved = await solve(text, table);
+    const solved = await solve(text, table, (fraction) =>
+      options.onStage?.("Playfair", fraction),
+    );
     if (solved.english) {
       add(
         {
@@ -507,7 +512,9 @@ export async function autosolve(
       (async (c, t, tb) =>
         breakFractionation(c, t, tb, { rng: options.rng ?? Math.random }));
     options.onStage?.(name);
-    const solved = await solve(cipher, text, table);
+    const solved = await solve(cipher, text, table, (fraction) =>
+      options.onStage?.(name, fraction),
+    );
     if (solved.english) {
       add(
         {

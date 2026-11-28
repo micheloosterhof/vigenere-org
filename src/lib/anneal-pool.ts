@@ -40,17 +40,23 @@ export function runAnnealPool(
 /**
  * A whole attack with its runs side by side on the pool. The result is the
  * first decryption that reads as English, or the best of all runs when none
- * does.
+ * does. `onProgress` gets the fraction of all runs done.
  */
 async function search<Result extends JobResult>(
   text: string,
   table: Uint8Array,
   request: AnnealRequest,
+  onProgress?: (fraction: number) => void,
 ): Promise<Result> {
   const seed = Math.floor(Math.random() * 2 ** 31);
   const jobs = planJobs(text, request, seed);
-  const best = await runJobPool<AnnealJob, Result>(spawn, text, table, jobs)
-    .result;
+  const best = await runJobPool<AnnealJob, Result>(
+    spawn,
+    text,
+    table,
+    jobs,
+    (progress) => onProgress?.(progress.fraction),
+  ).result;
   if (best === null) {
     throw new Error("the search made no runs");
   }
@@ -61,17 +67,24 @@ async function search<Result extends JobResult>(
 export type PlayfairSolver = (
   text: string,
   table: Uint8Array,
+  /** Called with the fraction of the search done, by a solver that can tell. */
+  onProgress?: (fraction: number) => void,
 ) => Promise<PlayfairCandidate>;
 
 /** The Playfair search on the pool. */
-export const breakPlayfairParallel: PlayfairSolver = (text, table) =>
-  search(text, table, { cipher: "playfair" });
+export const breakPlayfairParallel: PlayfairSolver = (
+  text,
+  table,
+  onProgress,
+) => search(text, table, { cipher: "playfair" }, onProgress);
 
 /** Breaks a Bifid or Trifid of unknown period; the pool and the single-thread solver both fit. */
 export type FractionationSolver = (
   cipher: FractionationCipher,
   text: string,
   table: Uint8Array,
+  /** Called with the fraction of the search done, by a solver that can tell. */
+  onProgress?: (fraction: number) => void,
 ) => Promise<FractionationCandidate>;
 
 /** The Bifid or Trifid search over every period on the pool. */
@@ -79,4 +92,5 @@ export const breakFractionationParallel: FractionationSolver = (
   cipher,
   text,
   table,
-) => search(text, table, { cipher });
+  onProgress,
+) => search(text, table, { cipher }, onProgress);

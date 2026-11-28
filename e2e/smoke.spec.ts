@@ -911,9 +911,10 @@ for (const [cipher, name, period, grid] of [
   });
 }
 
-test("the home page solver says which slow search it is running", async ({
+test("the home page solver says which slow search it is running and how far it is", async ({
   page,
 }) => {
+  test.setTimeout(120_000);
   // Random symbols with a +, the mark of a Trifid: the search for one starts
   // and, with nothing to find, runs long enough to see its name.
   const noise =
@@ -927,6 +928,19 @@ test("the home page solver says which slow search it is running", async ({
   await expect(solver.locator("[data-progress-text]")).toHaveText(
     "Trying Trifid…",
     { timeout: 30_000 },
+  );
+  // The bar rests at 8% until the search reports how far it is.
+  await expect
+    .poll(
+      async () =>
+        Number(
+          await solver.locator("[data-progress]").getAttribute("aria-valuenow"),
+        ),
+      { timeout: 60_000 },
+    )
+    .toBeGreaterThan(8);
+  await expect(solver.locator("[data-progress-text]")).toHaveText(
+    "Trying Trifid…",
   );
 });
 

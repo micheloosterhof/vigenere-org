@@ -569,6 +569,29 @@ describe("autosolve", () => {
     );
 
     it(
+      "passes on how far the Playfair search has come",
+      { timeout: 120000 },
+      async () => {
+        const rng = mulberry32(17);
+        const stages: [string, number | undefined][] = [];
+        await autosolve(ciphertext, TABLE, {
+          rng,
+          solvePlayfair: async (text, table, onProgress) => {
+            onProgress?.(0.25);
+            onProgress?.(0.5);
+            return breakPlayfair(text, table, { rng });
+          },
+          onStage: (stage, fraction) => stages.push([stage, fraction]),
+        });
+        expect(stages).toEqual([
+          ["Playfair", undefined],
+          ["Playfair", 0.25],
+          ["Playfair", 0.5],
+        ]);
+      },
+    );
+
+    it(
       "leaves out the Playfair, Bifid and Trifid searches on text with a J and no +",
       { timeout: 120000 },
       async () => {
@@ -635,6 +658,29 @@ describe("autosolve", () => {
         });
         expect(calls).toEqual(["bifid"]);
         expect(result.best.cipher).toBe("Bifid");
+      },
+    );
+
+    it(
+      "passes on how far the Bifid search has come",
+      { timeout: 120000 },
+      async () => {
+        const rng = mulberry32(18);
+        const stages: [string, number | undefined][] = [];
+        await autosolve(ciphertext, TABLE, {
+          rng,
+          solveFractionation: async (cipher, text, table, onProgress) => {
+            onProgress?.(0.25);
+            onProgress?.(0.5);
+            return breakFractionation(cipher, text, table, { rng });
+          },
+          onStage: (stage, fraction) => stages.push([stage, fraction]),
+        });
+        expect(stages).toEqual([
+          ["Bifid", undefined],
+          ["Bifid", 0.25],
+          ["Bifid", 0.5],
+        ]);
       },
     );
   });

@@ -91,7 +91,7 @@ import WordSplitToggle from "./WordSplitToggle.astro";
 
   type WorkerMessage =
     | ({ type: "progress" } & PolyalphabeticProgress)
-    | { type: "stage"; cipher: string }
+    | { type: "stage"; cipher: string; fraction?: number }
     | { type: "result"; result: AutosolveResult }
     | { type: "error"; message: string };
 
@@ -156,8 +156,8 @@ import WordSplitToggle from "./WordSplitToggle.astro";
     const setOutput = wordSplitOutput(root, output);
     const announce = liveRegion(root);
 
-    // Before the solver reports restart counts there is no fraction to show, so
-    // the bar sits at a small indeterminate width; a reported attempt fills it.
+    // Before a search reports how far it is there is no fraction to show, so
+    // the bar sits at a small indeterminate width; a reported fraction fills it.
     const setProgress = (label: string, fraction?: number): void => {
       progressText.textContent = label;
       const percent = fraction === undefined ? 8 : Math.round(fraction * 100);
@@ -196,7 +196,7 @@ import WordSplitToggle from "./WordSplitToggle.astro";
               message.restart / message.restarts,
             );
           } else if (message.type === "stage") {
-            setProgress(`Trying ${message.cipher}…`);
+            setProgress(`Trying ${message.cipher}…`, message.fraction);
           } else if (message.type === "result") {
             worker.terminate();
             const solved = message.result;
